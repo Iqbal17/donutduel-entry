@@ -57,6 +57,10 @@ MAX_CHARS = 1000
 
 
 def main():
+    # Output contract: write the recipe verbatim to
+    # $MAKEFUN_OUTPUT_DIR/entry.txt (the grader reads that file back);
+    # validate first so an over-length or non-ASCII recipe fails loudly
+    # here instead of being silently rejected at grading time.
     text = RECIPE
     if not text.strip():
         print("error: recipe text is empty or whitespace-only", file=sys.stderr)
